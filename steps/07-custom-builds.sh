@@ -40,10 +40,13 @@ else
 fi
 cd "$HOME"
 
-# Helium Browser
-log "Installing Helium Browser..."
-HELIUM_REPO="https://github.com/VUP-Linux/vup/releases/download/browsers-x86_64-current"
-as_root xbps-install -y -R "$HELIUM_REPO" -S helium
+# Browsers from VUP
+log "Installing Helium"
+BROWSERS_REPO="https://github.com/VUP-Linux/vup/releases/download/browsers-x86_64-current"
+printf 'repository=%s\n' "$BROWSERS_REPO" | as_root tee /etc/xbps.d/vup-browsers.conf >/dev/null
+log "Syncing VUP repository (accept the repo key when prompted)..."
+as_root xbps-install -S
+as_root xbps-install -y helium
 
 # JetBrains font
 mkdir -p ~/.local/share/fonts
